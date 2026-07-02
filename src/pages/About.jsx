@@ -1,141 +1,100 @@
+import { Link } from 'react-router-dom';
+import { FiArrowRight } from 'react-icons/fi';
 import PageTransition from '../components/ui/PageTransition';
-import PageHero from '../components/ui/PageHero';
-import SectionTitle from '../components/ui/SectionTitle';
-import Reveal, { RevealGroup, RevealItem } from '../components/ui/Reveal';
+import Chapter from '../components/ui/Chapter';
+import Moment from '../components/ui/Moment';
+import Reveal from '../components/ui/Reveal';
 import LazyImage from '../components/ui/LazyImage';
-import TiltCard from '../components/ui/TiltCard';
-import Icon from '../components/ui/Icon';
-import Button from '../components/ui/Button';
-import { images, timeline, whyChoose } from '../data/site';
+import { whyChoose } from '../data/site';
+import { useImages } from '../lib/content';
 
 export default function About() {
+  const images = useImages();
   return (
     <PageTransition>
-      <PageHero
-        image={images.building}
-        eyebrow="Our Story"
-        title="About SVS Grand"
-        subtitle="A legacy of refined hospitality, crafted for the modern traveller."
-      />
+      {/* Chapter opener */}
+      <Chapter image={images.building} alt="SVS Grand" height="min-h-[80vh]" align="bottom" priority>
+        <Reveal variant="fade" className="pb-2">
+          <span className="eyebrow">About Us</span>
+        </Reveal>
+        <Moment align="center" lines={['Our Story']} className="text-6xl sm:text-7xl lg:text-8xl" />
+      </Chapter>
 
-      {/* Story */}
-      <section className="py-20 lg:py-28">
-        <div className="container-luxe grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      {/* Split story */}
+      <section className="py-24 sm:py-32">
+        <div className="container-luxe grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
           <Reveal variant="right">
-            <div className="group overflow-hidden rounded-[1.7rem] shadow-luxe">
+            <div className="group overflow-hidden rounded-sm shadow-luxe">
               <LazyImage
                 src={images.reception}
-                alt="SVS Grand interior"
-                className="aspect-[4/3] w-full"
-                imgClassName="transition-transform duration-[1.4s] ease-luxe group-hover:scale-110"
+                alt="Inside SVS Grand"
+                className="aspect-[4/5] w-full"
+                imgClassName="transition-transform duration-[1.5s] ease-luxe group-hover:scale-105"
               />
             </div>
           </Reveal>
+
           <div>
-            <Reveal variant="fade"><span className="eyebrow">The SVS Grand Story</span></Reveal>
-            <Reveal variant="up" delay={0.05}>
-              <h2 className="mt-4 font-serif text-4xl leading-tight text-white sm:text-5xl">
-                Timeless Elegance, Modern Comfort
-              </h2>
+            <Reveal variant="fade">
+              <span className="eyebrow">Our Philosophy</span>
             </Reveal>
-            <Reveal variant="fade" delay={0.15}><span className="mt-6 block h-px w-24 bg-gold-line" /></Reveal>
+            <Moment
+              lines={['Luxury, felt', 'in the details.']}
+              className="mt-6 text-4xl sm:text-5xl"
+            />
             <Reveal variant="up" delay={0.2}>
-              <p className="mt-6 text-mist/80">
-                Since our founding, SVS Grand has stood for a singular idea — that true luxury lies
-                in how you are made to feel. We blend elegant interiors, thoughtful amenities and
-                genuinely warm service to create stays that linger in memory.
+              <p className="mt-8 max-w-lg text-base leading-relaxed text-mist/80 sm:text-lg">
+                We believe true luxury is quiet. It lives in the softness of fine linen, the calm of
+                a considered space, and the grace of a team that anticipates before you ask.
               </p>
             </Reveal>
             <Reveal variant="up" delay={0.3}>
-              <p className="mt-4 text-mist/80">
-                From business travellers seeking seamless comfort to families making memories, every
-                guest is welcomed as our own. This is hospitality, elevated.
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-mist/70">
+                SVS Grand was built to be more than a place to stay — a landmark where business
+                travellers and families alike feel genuinely looked after.
               </p>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Mission / Vision */}
-      <section className="py-16 lg:py-20">
-        <div className="container-luxe grid gap-8 md:grid-cols-2">
-          {[
-            { icon: 'sparkle', tag: 'Our Mission', title: 'Hospitality Without Compromise', desc: 'To deliver exceptional, personalised experiences that exceed expectations at every touchpoint — making every guest feel valued, comfortable and inspired.' },
-            { icon: 'location', tag: 'Our Vision', title: 'The Region’s Most Loved Hotel', desc: 'To be recognised as the definitive address for luxury hospitality — where design, service and warmth come together to set a new standard.' },
-          ].map((c, i) => (
-            <Reveal key={c.tag} variant="up" delay={i * 0.1}>
-              <div className="glass-strong h-full rounded-3xl p-9 shadow-glass">
-                <span className="glass inline-flex h-14 w-14 items-center justify-center rounded-2xl text-2xl text-gold">
-                  <Icon name={c.icon} />
-                </span>
-                <p className="mt-6 eyebrow">{c.tag}</p>
-                <h3 className="mt-3 font-serif text-2xl text-white sm:text-3xl">{c.title}</h3>
-                <p className="mt-4 text-mist/75">{c.desc}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Why choose us */}
-      <section className="py-20 lg:py-28">
+      {/* Why choose — large spaced serif statements */}
+      <section className="border-t border-white/10 py-24 sm:py-32">
         <div className="container-luxe">
-          <SectionTitle eyebrow="Why Choose Us" title="Reasons Guests Return" intro="The details that turn a stay into a story." />
-          <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {whyChoose.map((w) => (
-              <RevealItem key={w.title} variant="up">
-                <TiltCard className="h-full">
-                  <div className="glass-strong group h-full rounded-3xl p-8 text-center transition-colors duration-500 hover:border-blue/40">
-                    <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold/30 text-2xl text-gold transition-all duration-500 group-hover:scale-110 group-hover:shadow-gold">
-                      <Icon name={w.icon} />
-                    </span>
-                    <h3 className="mt-6 font-serif text-xl text-white">{w.title}</h3>
-                    <p className="mt-3 text-sm text-mist/70">{w.desc}</p>
+          <Reveal variant="fade">
+            <span className="eyebrow">Why Choose SVS Grand</span>
+          </Reveal>
+
+          <div className="mt-14 space-y-14 sm:mt-20 sm:space-y-20">
+            {whyChoose.map((w, i) => (
+              <Reveal key={w.title} variant="up" delay={0.05}>
+                <div className="flex flex-col gap-4 border-b border-white/10 pb-14 sm:flex-row sm:items-end sm:justify-between sm:pb-20">
+                  <div className="flex items-baseline gap-6">
+                    <span className="font-serif text-xl text-gold/60">0{i + 1}</span>
+                    <h3 className="max-w-2xl font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">
+                      {w.title}
+                    </h3>
                   </div>
-                </TiltCard>
-              </RevealItem>
+                  <p className="max-w-sm text-mist/70 sm:text-right">{w.desc}</p>
+                </div>
+              </Reveal>
             ))}
-          </RevealGroup>
-        </div>
-      </section>
-
-      {/* Timeline */}
-      <section className="py-20 lg:py-28">
-        <div className="container-luxe">
-          <SectionTitle eyebrow="Our Journey" title="A Legacy in the Making" />
-          <div className="relative mx-auto mt-16 max-w-3xl">
-            <div className="absolute left-[9px] top-2 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent sm:left-[11px]" />
-            <div className="space-y-10">
-              {timeline.map((t) => (
-                <Reveal key={t.year} variant="right">
-                  <div className="relative pl-12 sm:pl-16">
-                    <span className="absolute left-0 top-2 h-5 w-5 rounded-full border-2 border-gold bg-ink shadow-gold">
-                      <span className="absolute inset-1 rounded-full bg-gold" />
-                    </span>
-                    <div className="glass-strong rounded-2xl p-6">
-                      <p className="font-serif text-3xl text-gradient-gold">{t.year}</p>
-                      <h3 className="mt-2 font-serif text-xl text-white">{t.title}</h3>
-                      <p className="mt-2 text-sm text-mist/70">{t.desc}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="pb-24 text-center lg:pb-32">
+      {/* Close */}
+      <section className="py-24 text-center sm:py-32">
         <div className="container-luxe">
-          <Reveal variant="up">
-            <h2 className="mx-auto max-w-2xl font-serif text-3xl text-white sm:text-4xl">
-              Discover the SVS Grand difference for yourself.
-            </h2>
-            <div className="mt-8 flex justify-center gap-4">
-              <Button to="/facilities" variant="gold">Our Facilities</Button>
-              <Button to="/contact" variant="outline">Plan Your Stay</Button>
-            </div>
+          <Moment align="center" lines={['Come, feel it', 'for yourself.']} className="mx-auto text-4xl sm:text-6xl" />
+          <Reveal variant="up" delay={0.2}>
+            <Link
+              to="/facilities"
+              className="group mt-10 inline-flex items-center gap-3 text-xs uppercase tracking-luxe text-gold"
+            >
+              Explore our facilities
+              <FiArrowRight className="transition-transform duration-500 ease-luxe group-hover:translate-x-1.5" />
+            </Link>
           </Reveal>
         </div>
       </section>

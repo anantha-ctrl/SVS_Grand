@@ -3,18 +3,22 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 
 import SmoothScroll from './lib/smoothScroll';
+import ContentProvider from './lib/content';
+import EnquiryProvider from './lib/enquiry';
+import ThemeProvider from './lib/theme';
 import Layout from './components/layout/Layout';
 import LoadingScreen from './components/effects/LoadingScreen';
 import AmbientBackground from './components/effects/AmbientBackground';
 import Cursor from './components/effects/Cursor';
 import Home from './pages/Home';
 
-// Lazy-load inner pages for a lean initial bundle.
+// Lazy-load inner pages + the whole admin area.
 const About = lazy(() => import('./pages/About'));
 const Facilities = lazy(() => import('./pages/Facilities'));
 const Gallery = lazy(() => import('./pages/Gallery'));
 const Contact = lazy(() => import('./pages/Contact'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Admin = lazy(() => import('./admin/Admin'));
 
 function PageFallback() {
   return (
@@ -30,6 +34,7 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <Suspense fallback={<PageFallback />}>
         <Routes location={location} key={location.pathname}>
+          <Route path="/admin/*" element={<Admin />} />
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />
@@ -45,29 +50,40 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith('/admin');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (isAdmin) {
+      setLoading(false);
+      return;
+    }
     if (document.readyState === 'complete') {
       const t = setTimeout(() => setLoading(false), 2200);
       return () => clearTimeout(t);
     }
     const done = () => setTimeout(() => setLoading(false), 600);
     window.addEventListener('load', done);
-    // safety fallback in case load never fires
     const t = setTimeout(() => setLoading(false), 3500);
     return () => {
       window.removeEventListener('load', done);
       clearTimeout(t);
     };
-  }, []);
+  }, [isAdmin]);
 
   return (
-    <SmoothScroll>
-      <AmbientBackground />
-      <Cursor />
-      <AnimatePresence>{loading && <LoadingScreen key="loader" />}</AnimatePresence>
-      <AnimatedRoutes />
-    </SmoothScroll>
+    <ThemeProvider>
+      <ContentProvider>
+      <SmoothScroll>
+        <EnquiryProvider>
+          {!isAdmin && <AmbientBackground />}
+          {!isAdmin && <Cursor />}
+          {!isAdmin && <AnimatePresence>{loading && <LoadingScreen key="loader" />}</AnimatePresence>}
+          <AnimatedRoutes />
+        </EnquiryProvider>
+      </SmoothScroll>
+      </ContentProvider>
+    </ThemeProvider>
   );
 }

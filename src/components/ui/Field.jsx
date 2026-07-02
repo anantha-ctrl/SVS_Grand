@@ -23,7 +23,7 @@ export default function Field({
         rows={isTextarea ? 5 : undefined}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`peer w-full resize-none rounded-2xl border bg-white/[0.03] px-5 pb-3 pt-6 text-white placeholder-transparent outline-none transition-colors duration-300 focus:border-gold/60 focus:bg-white/[0.05] ${
+        className={`peer w-full resize-none rounded-2xl border bg-white/[0.03] px-5 pb-3 pt-6 text-fg placeholder-transparent outline-none transition-colors duration-300 focus:border-gold/60 focus:bg-white/[0.05] ${
           error ? 'border-red-400/60' : 'border-white/12'
         }`}
         {...props}

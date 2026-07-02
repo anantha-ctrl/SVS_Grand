@@ -1,0 +1,19 @@
+# SVS Grand — production SPA routing (Apache).
+# Deploy the built dist/ contents alongside the api/ and uploads/ folders.
+# Real files (assets, /api, /uploads) are served directly; everything else
+# falls back to index.html so React Router can handle the route.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Don't rewrite real files/directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Let the PHP backend and uploads pass through untouched
+  RewriteRule ^(api|uploads)/ - [L]
+
+  # SPA fallback
+  RewriteRule ^ index.html [L]
+</IfModule>

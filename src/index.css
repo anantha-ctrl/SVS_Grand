@@ -2,8 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* ---- Theme tokens (RGB channels for Tailwind alpha support) ----
+   Dark is the default. `ink` (fixed dark) is used for cinematic overlays
+   and dark-on-gold text; page/navy/mist/fg flip between themes. */
+:root,
+[data-theme='dark'] {
   color-scheme: dark;
+  --c-page: 6 13 26; /* page background */
+  --c-navy: 11 26 56; /* surfaces */
+  --c-mist: 199 206 218; /* body text */
+  --c-fg: 255 255 255; /* headings / strong text */
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-bg-2: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  --glass-bd: rgba(255, 255, 255, 0.1);
+  --scroll-track: #081321;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --c-page: 244 246 250;
+  --c-navy: 236 240 248;
+  --c-mist: 71 85 105;
+  --c-fg: 11 26 56;
+  --glass-bg: rgba(11, 26, 56, 0.04);
+  --glass-bg-2: linear-gradient(135deg, rgba(11, 26, 56, 0.05), rgba(11, 26, 56, 0.015));
+  --glass-bd: rgba(11, 26, 56, 0.12);
+  --scroll-track: #e6eaf2;
 }
 
 * {
@@ -21,11 +45,12 @@ body {
 }
 
 body {
-  @apply bg-ink text-mist font-sans antialiased;
+  @apply bg-page text-mist font-sans antialiased;
   margin: 0;
   min-height: 100vh;
   font-weight: 300;
   line-height: 1.7;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 /* Lenis */
@@ -45,7 +70,8 @@ h1,
 h2,
 h3,
 h4 {
-  @apply font-serif text-white;
+  @apply font-serif;
+  color: rgb(var(--c-fg));
   font-weight: 500;
   line-height: 1.05;
 }
@@ -60,7 +86,7 @@ h4 {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #081321;
+  background: var(--scroll-track);
 }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(#1976d2, #0e1b33);
@@ -83,12 +109,15 @@ h4 {
   }
 
   .glass {
-    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-bd);
+    @apply backdrop-blur-xl;
   }
 
   .glass-strong {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
-    @apply border border-white/10 backdrop-blur-2xl;
+    background: var(--glass-bg-2);
+    border: 1px solid var(--glass-bd);
+    @apply backdrop-blur-2xl;
   }
 
   .eyebrow {
@@ -109,6 +138,15 @@ h4 {
 }
 
 @layer utilities {
+  /* Cinematic photo grade — moody, richer contrast, on-palette. */
+  .cinematic {
+    filter: contrast(1.1) saturate(0.82) brightness(0.82);
+    transition: filter 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .group:hover .cinematic {
+    filter: contrast(1.04) saturate(0.98) brightness(0.98);
+  }
+
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
@@ -119,6 +157,27 @@ h4 {
     user-select: none;
   }
 }
+
+/* ---- Light-theme flips for white utilities used in content ----
+   Paired dark rules (declared AFTER) win inside data-theme="dark" subtrees
+   (nav, cinematic sections, admin), keeping those crisp white. */
+[data-theme='light'] .border-white\/10 { border-color: rgba(11, 26, 56, 0.1); }
+[data-theme='light'] .border-white\/12 { border-color: rgba(11, 26, 56, 0.12); }
+[data-theme='light'] .border-white\/15 { border-color: rgba(11, 26, 56, 0.15); }
+[data-theme='light'] .border-white\/20 { border-color: rgba(11, 26, 56, 0.2); }
+[data-theme='light'] .border-white\/25 { border-color: rgba(11, 26, 56, 0.22); }
+[data-theme='light'] .bg-white\/\[0\.03\] { background-color: rgba(11, 26, 56, 0.04); }
+[data-theme='light'] .bg-white\/\[0\.04\] { background-color: rgba(11, 26, 56, 0.04); }
+[data-theme='light'] .bg-white\/5 { background-color: rgba(11, 26, 56, 0.05); }
+
+[data-theme='dark'] .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
+[data-theme='dark'] .border-white\/12 { border-color: rgba(255, 255, 255, 0.12); }
+[data-theme='dark'] .border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
+[data-theme='dark'] .border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
+[data-theme='dark'] .border-white\/25 { border-color: rgba(255, 255, 255, 0.25); }
+[data-theme='dark'] .bg-white\/\[0\.03\] { background-color: rgba(255, 255, 255, 0.03); }
+[data-theme='dark'] .bg-white\/\[0\.04\] { background-color: rgba(255, 255, 255, 0.04); }
+[data-theme='dark'] .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {

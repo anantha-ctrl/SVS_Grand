@@ -14,7 +14,13 @@ import {
   TbPlugConnected,
   TbSparkles,
 } from 'react-icons/tb';
-import { MdOutlineCleaningServices, MdRoomService, MdFamilyRestroom } from 'react-icons/md';
+import {
+  MdOutlineCleaningServices,
+  MdRoomService,
+  MdFamilyRestroom,
+  MdOutlineRestaurant,
+  MdOutlineCelebration,
+} from 'react-icons/md';
 
 const map = {
   bed: TbBed,
@@ -27,6 +33,8 @@ const map = {
   broom: MdOutlineCleaningServices,
   'room-service': MdRoomService,
   family: MdFamilyRestroom,
+  dining: MdOutlineRestaurant,
+  event: MdOutlineCelebration,
   briefcase: FiBriefcase,
   shield: FiShield,
   sparkle: TbSparkles,

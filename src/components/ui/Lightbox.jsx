@@ -29,6 +29,7 @@ export default function Lightbox({ items, index, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
+          data-theme="dark"
           className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/95 backdrop-blur-xl"
           role="dialog"
           aria-modal="true"

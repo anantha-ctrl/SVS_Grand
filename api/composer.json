@@ -1,0 +1,8 @@
+{
+  "name": "svsgrand/api",
+  "description": "SVS Grand backend — admin + contact mailer",
+  "require": {
+    "php": ">=7.4",
+    "phpmailer/phpmailer": "^6.9"
+  }
+}

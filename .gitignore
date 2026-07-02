@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Backend secrets & artifacts
+api/config.php
+api/vendor
+uploads/*
+!uploads/.gitkeep
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

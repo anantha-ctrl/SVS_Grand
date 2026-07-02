@@ -4,22 +4,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#081321', // primary background
-        navy: '#0E1B33', // secondary
+        ink: '#060D1A', // FIXED dark — cinematic overlays + dark-on-gold text
+        page: 'rgb(var(--c-page) / <alpha-value>)', // theme-aware page background
+        navy: 'rgb(var(--c-navy) / <alpha-value>)', // theme-aware surfaces
+        mist: 'rgb(var(--c-mist) / <alpha-value>)', // theme-aware body text
+        fg: 'rgb(var(--c-fg) / <alpha-value>)', // theme-aware heading/strong text
         blue: {
-          DEFAULT: '#1976D2',
-          soft: '#3B92E6',
+          DEFAULT: '#1D50B5', // royal blue (logo)
+          soft: '#4A7FDD',
+          deep: '#0C2A6B',
         },
         gold: {
           DEFAULT: '#D4AF37',
           soft: '#E7C868',
           deep: '#B4922A',
         },
-        mist: '#BFC5CE', // gray
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Playfair Display', 'Georgia', 'serif'],
         display: ['"Playfair Display"', 'Georgia', 'serif'],
+        script: ['"Great Vibes"', 'cursive'],
         sans: ['Jost', 'Inter', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
@@ -28,12 +32,12 @@ export default {
       },
       boxShadow: {
         luxe: '0 30px 80px -20px rgba(0,0,0,0.7)',
-        glow: '0 0 40px -6px rgba(25,118,210,0.55)',
+        glow: '0 0 40px -6px rgba(29,80,181,0.55)',
         gold: '0 0 40px -8px rgba(212,175,55,0.55)',
         glass: 'inset 0 1px 0 0 rgba(255,255,255,0.08), 0 20px 60px -20px rgba(0,0,0,0.8)',
       },
       backgroundImage: {
-        'radial-fade': 'radial-gradient(circle at 50% 0%, rgba(25,118,210,0.18), transparent 60%)',
+        'radial-fade': 'radial-gradient(circle at 50% 0%, rgba(29,80,181,0.18), transparent 60%)',
         'gold-line': 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
       },
       keyframes: {

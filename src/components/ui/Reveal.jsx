@@ -50,6 +50,23 @@ export function RevealGroup({ children, className = '', stagger = 0.12, once = t
   );
 }
 
+// 3D depth reveal — content rotates up from a tilted plane as it scrolls in.
+export function Reveal3D({ children, className = '', delay = 0, amount = 0.3, once = true }) {
+  return (
+    <div style={{ perspective: 1400 }} className={className}>
+      <motion.div
+        style={{ transformStyle: 'preserve-3d', transformOrigin: 'center bottom' }}
+        initial={{ opacity: 0, rotateX: 22, y: 80, scale: 0.96 }}
+        whileInView={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
+        viewport={{ once, amount }}
+        transition={{ duration: 1, delay, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
 export function RevealItem({ children, variant = 'up', className = '', duration = 0.7 }) {
   const MotionTag = motion.div;
   return (

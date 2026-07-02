@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { FiMenu, FiX, FiArrowRight } from 'react-icons/fi';
 import { brand, navLinks, contact } from '../../data/site';
-import Button from '../ui/Button';
 import { useSmoothScroll } from '../../lib/smoothScroll';
+import { useEnquiry } from '../../lib/enquiry';
+import ThemeToggle from '../ui/ThemeToggle';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const lenis = useSmoothScroll();
+  const { openEnquiry } = useEnquiry();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -39,6 +41,7 @@ export default function Navbar() {
   return (
     <>
       <motion.header
+        data-theme="dark"
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
@@ -55,13 +58,8 @@ export default function Navbar() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3" aria-label={`${brand.name} home`}>
             <img src={brand.logo} alt="" className="h-10 w-10 sm:h-11 sm:w-11" />
-            <span className="flex flex-col leading-none">
-              <span className="font-serif text-lg tracking-wide2 text-white sm:text-xl">
-                SVS <span className="text-gold">GRAND</span>
-              </span>
-              <span className="mt-1 hidden font-sans text-[9px] uppercase tracking-luxe text-mist/60 sm:block">
-                Luxury Hotel
-              </span>
+            <span className="font-serif text-lg tracking-wide2 text-white sm:text-xl">
+              SVS <span className="text-gold">GRAND</span>
             </span>
           </Link>
 
@@ -93,11 +91,19 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-3">
-            <div className="hidden lg:block">
-              <Button to="/contact" variant="gold" className="!px-6 !py-3">
-                Book Now
-              </Button>
-            </div>
+            <button
+              type="button"
+              onClick={openEnquiry}
+              className="group hidden items-center gap-2 text-xs uppercase tracking-wide2 text-white lg:inline-flex"
+            >
+              <span className="relative">
+                Enquire
+                <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-500 ease-luxe group-hover:scale-x-100" />
+              </span>
+              <FiArrowRight className="text-gold transition-transform duration-500 ease-luxe group-hover:translate-x-1" />
+            </button>
+
+            <ThemeToggle className="hidden lg:flex" />
 
             {/* Hamburger */}
             <button
@@ -117,6 +123,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            data-theme="dark"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -166,14 +173,24 @@ export default function Navbar() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="flex flex-col items-center gap-4 px-6 pb-10"
+              className="flex flex-col items-center gap-5 px-6 pb-10"
             >
-              <Button to="/contact" variant="gold" className="w-full max-w-xs">
-                Book Now
-              </Button>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  openEnquiry();
+                }}
+                className="inline-flex items-center gap-2 rounded-full bg-gold px-8 py-3.5 text-xs uppercase tracking-wide2 text-ink"
+              >
+                Enquire Now <FiArrowRight />
+              </button>
               <a href={contact.phoneHref} className="text-sm text-mist/70 hover:text-gold">
                 {contact.phoneDisplay}
               </a>
+              <div className="flex items-center gap-3 text-[11px] uppercase tracking-wide2 text-mist/50">
+                Theme <ThemeToggle />
+              </div>
             </motion.div>
           </motion.div>
         )}

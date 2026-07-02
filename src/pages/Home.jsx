@@ -1,17 +1,17 @@
 import PageTransition from '../components/ui/PageTransition';
 import Hero from '../sections/home/Hero';
-import Stats from '../sections/home/Stats';
-import AboutPreview from '../sections/home/AboutPreview';
-import Experiences from '../sections/home/Experiences';
+import Intro from '../sections/home/Intro';
+import SignatureMoment from '../sections/home/SignatureMoment';
+import Highlights from '../sections/home/Highlights';
 import CTA from '../sections/home/CTA';
 
 export default function Home() {
   return (
     <PageTransition>
       <Hero />
-      <Stats />
-      <AboutPreview />
-      <Experiences />
+      <Intro />
+      <SignatureMoment />
+      <Highlights />
       <CTA />
     </PageTransition>
   );

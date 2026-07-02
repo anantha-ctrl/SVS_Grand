@@ -19,9 +19,7 @@ export default function SectionTitle({
       )}
       <Reveal variant="up" delay={0.05}>
         <h2
-          className={`mt-4 max-w-3xl font-serif text-4xl leading-[1.08] balance sm:text-5xl lg:text-6xl ${
-            light ? 'text-white' : 'text-white'
-          }`}
+          className="mt-4 max-w-3xl font-serif text-4xl leading-[1.08] balance sm:text-5xl lg:text-6xl"
         >
           {title}
         </h2>

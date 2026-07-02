@@ -4,6 +4,14 @@ import react from '@vitejs/plugin-react';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    // In dev, proxy API + uploaded files to the PHP server.
+    // Run it with:  php -S localhost:8010 -t "."   (from the project root)
+    proxy: {
+      '/api': { target: 'http://localhost:8010', changeOrigin: true },
+      '/uploads': { target: 'http://localhost:8010', changeOrigin: true },
+    },
+  },
   build: {
     chunkSizeWarningLimit: 1000,
     rollupOptions: {

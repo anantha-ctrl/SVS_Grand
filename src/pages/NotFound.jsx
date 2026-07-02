@@ -6,7 +6,7 @@ import { brand } from '../data/site';
 export default function NotFound() {
   return (
     <PageTransition>
-      <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6 text-center">
+      <section data-theme="dark" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6 text-center">
         <div className="pointer-events-none absolute h-[50vmax] w-[50vmax] rounded-full bg-blue/10 blur-[130px]" />
 
         <div className="relative">

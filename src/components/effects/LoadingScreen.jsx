@@ -4,6 +4,7 @@ import { brand } from '../../data/site';
 export default function LoadingScreen() {
   return (
     <motion.div
+      data-theme="dark"
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } }}

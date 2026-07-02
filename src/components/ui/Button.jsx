@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 const base =
-  'group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-8 py-3.5 font-sans text-xs uppercase tracking-wide2 transition-all duration-500 ease-luxe focus-visible:outline-none';
+  'group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-8 py-3.5 font-sans text-xs uppercase tracking-wide2 transition-all duration-500 ease-luxe will-change-transform hover:-translate-y-0.5 hover:scale-[1.04] active:scale-95 focus-visible:outline-none';
 
 const variants = {
   gold:

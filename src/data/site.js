@@ -15,16 +15,19 @@ export const brand = {
 };
 
 export const contact = {
-  address: 'SVS Grand, MG Road, Banjara Hills, Hyderabad, Telangana 500034, India',
-  phoneDisplay: '+91 98765 43210',
-  phoneHref: 'tel:+919876543210',
-  email: 'reservations@svsgrand.com',
-  emailHref: 'mailto:reservations@svsgrand.com',
-  hours: 'Reception open 24 × 7',
+  address: 'Racecourse Road 1720/4C2, RACE COURSE ROAD, Round Rd, Dindigul, Tamil Nadu 624005',
+  phoneDisplay: '+91 9626625599',
+  phoneHref: 'tel:+919626625599',
+  email: 'svsgranddgl@gmail.com',
+  emailHref: 'mailto:svsgranddgl@gmail.com',
+  whatsapp: '919626625599', // digits only, country code first
+  whatsappHref: 'https://wa.me/919626625599?text=Hi%20SVS%20Grand%2C%20I%27d%20like%20to%20enquire.',
+  hours: 'Reception open 24 * 7',
+  // Must be an embeddable URL (?output=embed). Plain /maps/place/ links can't be iframed.
   mapEmbed:
-    'https://www.google.com/maps?q=Banjara+Hills+Hyderabad&output=embed',
+    'https://www.google.com/maps?q=SVS+Grand,+Racecourse+Road,+Dindigul,+Tamil+Nadu+624005&z=16&output=embed',
   socials: [
-    { label: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
+    { label: 'Instagram', href: 'https://www.instagram.com/svsgranddindigul/', icon: 'instagram' },
     { label: 'Facebook', href: 'https://facebook.com', icon: 'facebook' },
     { label: 'Twitter', href: 'https://twitter.com', icon: 'twitter' },
     { label: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
@@ -33,21 +36,45 @@ export const contact = {
 
 export const navLinks = [
   { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
+  { label: 'About Us', to: '/about' },
   { label: 'Facilities', to: '/facilities' },
   { label: 'Gallery', to: '/gallery' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Contact Us', to: '/contact' },
 ];
 
 // Curated imagery ------------------------------------------------
 export const images = {
-  hero: u('1566073771259-6a8506099945', 2000, 72), // grand resort exterior
-  building: u('1571003123894-1f0594d2b5d9', 1600),
+  hero: '/SVS_Grand_FV.png', // real SVS Grand building (day)
+  heroNight: u('1571003123894-1f0594d2b5d9', 2000, 72), // replace with real night shot
+  building: '/SVS_Grand_FV.png',
   reception: u('1584132967334-10e028bd69f7', 1400),
   lobby: u('1445019980597-93fa8acb246c', 1400),
   suite: u('1590490360182-c33d57733427', 1400),
+  dining: u('1414235077428-338989a2e8c0', 1400),
+  banquet: u('1519167758481-83f550bb49b3', 1400),
+  parking: u('1590674899484-d5640e854abe', 1400),
   ambience: u('1631049307264-da0ec9d70304', 1400),
 };
+
+// Home highlights strip — small, elegant icons (not busy cards).
+export const highlights = [
+  { icon: 'bed', label: 'Premium Rooms' },
+  { icon: 'dining', label: 'Fine Dining' },
+  { icon: 'parking', label: 'Valet Parking' },
+  { icon: 'wifi', label: 'Free Wi-Fi' },
+  { icon: 'clock', label: '24×7 Reception' },
+  { icon: 'shield', label: 'Secure Stay' },
+];
+
+// Editorial facilities showcase — one striking moment at a time.
+export const facilityShowcase = [
+  { no: '01', title: 'Rooms & Suites', line: 'Rest in refined comfort, dressed in blue and gold.', image: images.suite },
+  { no: '02', title: 'Dining', line: 'Considered menus in warmly lit, elegant surrounds.', image: images.dining },
+  { no: '03', title: 'Lobby & Reception', line: 'A grand welcome, attended around the clock.', image: images.lobby },
+  { no: '04', title: 'Events & Banquets', line: 'Occasions elevated — spaces that hold the moment.', image: images.banquet },
+  { no: '05', title: 'Parking & Arrival', line: 'Secure, valet-assisted arrival for every guest.', image: images.parking },
+  { no: '06', title: 'Comfort & Connectivity', line: 'Fast Wi-Fi, full climate control, uninterrupted power.', image: images.ambience },
+];
 
 export const stats = [
   { value: 120, suffix: '+', label: 'Luxury Rooms' },
@@ -73,9 +100,10 @@ export const facilities = [
   { icon: 'shield', title: '24 × 7 Security', desc: 'CCTV surveillance and trained security staff.' },
 ];
 
-export const galleryFilters = ['All', 'Exterior', 'Building', 'Reception', 'Lobby'];
+export const galleryFilters = ['All', 'Exterior', 'Building', 'Rooms', 'Interior', 'Reception', 'Lobby', 'Dining', 'Banquet'];
 
 export const gallery = [
+  { src: '/SVS_Grand_FV.png', category: 'Building', alt: 'SVS Grand — the landmark building', span: 'wide' },
   { src: u('1566073771259-6a8506099945', 1200), category: 'Exterior', alt: 'SVS Grand grand exterior at dusk', span: 'tall' },
   { src: u('1571003123894-1f0594d2b5d9', 1000), category: 'Building', alt: 'SVS Grand illuminated facade' },
   { src: u('1584132967334-10e028bd69f7', 1000), category: 'Reception', alt: 'Elegant reception desk' },

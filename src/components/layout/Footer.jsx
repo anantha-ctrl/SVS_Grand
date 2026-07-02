@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import { FiInstagram, FiFacebook, FiTwitter, FiLinkedin, FiMapPin, FiPhone, FiMail, FiArrowUp } from 'react-icons/fi';
-import { brand, contact, navLinks, facilities } from '../../data/site';
+import { brand, navLinks, facilities } from '../../data/site';
 import { useSmoothScroll } from '../../lib/smoothScroll';
+import { useSiteContact } from '../../lib/content';
 
 const socialIcons = { instagram: FiInstagram, facebook: FiFacebook, twitter: FiTwitter, linkedin: FiLinkedin };
 
 export default function Footer() {
   const lenis = useSmoothScroll();
+  const contact = useSiteContact();
   const toTop = () => (lenis ? lenis.scrollTo(0, { duration: 1.4 }) : window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   return (
@@ -19,7 +21,7 @@ export default function Footer() {
           <div>
             <Link to="/" className="flex items-center gap-3">
               <img src={brand.logo} alt="" className="h-12 w-12" />
-              <span className="font-serif text-2xl tracking-wide2 text-white">
+              <span className="font-serif text-2xl tracking-wide2 text-fg">
                 SVS <span className="text-gold">GRAND</span>
               </span>
             </Link>
@@ -47,7 +49,7 @@ export default function Footer() {
 
           {/* Quick links */}
           <div>
-            <h4 className="font-serif text-lg text-white">Explore</h4>
+            <h4 className="font-serif text-lg">Explore</h4>
             <span className="mt-3 block h-px w-10 bg-gold-line" />
             <ul className="mt-5 space-y-3">
               {navLinks.map((l) => (
@@ -66,7 +68,7 @@ export default function Footer() {
 
           {/* Facilities */}
           <div>
-            <h4 className="font-serif text-lg text-white">Facilities</h4>
+            <h4 className="font-serif text-lg">Facilities</h4>
             <span className="mt-3 block h-px w-10 bg-gold-line" />
             <ul className="mt-5 space-y-3">
               {facilities.slice(0, 6).map((f) => (
@@ -79,7 +81,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-serif text-lg text-white">Get in Touch</h4>
+            <h4 className="font-serif text-lg">Get in Touch</h4>
             <span className="mt-3 block h-px w-10 bg-gold-line" />
             <ul className="mt-5 space-y-4 text-sm text-mist/70">
               <li className="flex gap-3">
@@ -100,7 +102,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
           <p className="text-xs tracking-wide2 text-mist/50">
-            © {new Date().getFullYear()} {brand.name}. All rights reserved.
+            © {new Date().getFullYear()} {brand.name}. All rights reserved. Designed and Developed By <a href="https://cloudhawk.in/">CloudHawk</a>.
           </p>
           <button
             type="button"
